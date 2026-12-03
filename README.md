@@ -61,10 +61,10 @@
 
 ## How to Install (Free)
 
-Download the latest signed APK (`BigMilkGuitar-v1.0.0.apk`) from the **[Releases](../../releases/latest)** tab, then install it on your Wear OS watch using either method:
+Download the latest signed APK (`BigMilkGuitar-v1.0.0.apk`) from the **[Releases](https://github.com/fernandofei/BigMilkGuitar/releases/latest)** tab, then install it on your Wear OS watch using either method:
 
 ### Option 1: From your Android Phone (No Computer Needed)
-1. Download `BigMilkGuitar-v1.0.0.apk` on your phone from **[Releases](../../releases/latest)**.
+1. Download `BigMilkGuitar-v1.0.0.apk` on your phone from **[Releases](https://github.com/fernandofei/BigMilkGuitar/releases/latest)**.
 2. On your watch, enable **Developer Options**:
    - Go to **Settings → System → About → Versions** and tap **Build number** 7 times.
    - Go to **Settings → Developer options** and turn on **ADB debugging** and **Wireless debugging**.
