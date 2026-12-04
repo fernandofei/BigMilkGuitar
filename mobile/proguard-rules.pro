@@ -1,0 +1,2 @@
+-keep class com.bigmilk.guitar.** { *; }
+-keep class com.fernando.wearguitar.** { *; }

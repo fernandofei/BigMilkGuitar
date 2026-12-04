@@ -163,9 +163,10 @@ fun TunerScreen(
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             // Top micro label: cents or flat/sharp cue
+            val audioError = audioReading.error
             val directionText = when {
                 !hasMicPermission -> "No microphone"
-                audioReading.error != null -> audioReading.error
+                audioError != null -> audioError
                 pitchMatch == null -> "Pluck a string"
                 pitchMatch.isInTune -> "IN TUNE ✓"
                 pitchMatch.centsOff < 0 -> "▲ Tune up (${pitchMatch.centsOff.roundToInt()}¢)"
@@ -243,15 +244,16 @@ fun TunerScreen(
                         }
                     }
 
+                    val locked = uiState.lockedString
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         val freqLabel = when {
                             pitchMatch != null -> String.format("%.1f Hz", pitchMatch.detectedHz)
-                            uiState.lockedString != null -> String.format(
+                            locked != null -> String.format(
                                 "Target: %.1f Hz",
-                                uiState.lockedString.frequencyHz
+                                locked.frequencyHz
                             )
                             else -> if (uiState.selectedTuning.isChromatic) "Chromatic mode" else "Pluck or tap a string"
                         }

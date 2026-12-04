@@ -21,4 +21,6 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "BigMilkGuitar"
+include(":shared")
 include(":app")
+include(":mobile")

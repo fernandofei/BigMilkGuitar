@@ -21,7 +21,7 @@ android {
         applicationId = "com.bigmilk.guitar"
         minSdk = 30
         targetSdk = 35
-        versionCode = 1
+        versionCode = 20001
         versionName = "1.0.0"
     }
 
@@ -71,6 +71,8 @@ android {
 }
 
 dependencies {
+    implementation(project(":shared"))
+
     val composeBom = platform("androidx.compose:compose-bom:2025.04.01")
     implementation(composeBom)
 

@@ -176,6 +176,10 @@ class WearGuitarViewModel(application: Application) : AndroidViewModel(applicati
         updateMetronomeConfig { it.copy(sound = it.sound.next()) }
     }
 
+    fun setSound(sound: MetronomeSound) {
+        updateMetronomeConfig { it.copy(sound = sound) }
+    }
+
     fun toggleAccentFirstBeat() {
         updateMetronomeConfig { it.copy(accentFirstBeat = !it.accentFirstBeat) }
     }

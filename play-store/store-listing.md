@@ -1,14 +1,17 @@
 # BigMilkGuitar — Google Play Store Listing & Submission Guide
 
-## 1. App Identity
+## 1. App Identity (Multi-Form-Factor: Android Phone + Wear OS)
 - **App Name:** `BigMilkGuitar`
-- **Application ID (Package Name):** `com.bigmilk.guitar`
-- **Version:** `1.0.0` (`versionCode = 1`)
+- **Application ID (Package Name):** `com.bigmilk.guitar` (shared by BOTH Phone & Wear OS!)
+- **Version Name:** `1.0.0`
+- **Version Codes (distinct as required by Google Play):**
+  - **Android Phone (`:mobile`):** `versionCode = 10001` (`play-store/BigMilkGuitar-mobile-1.0.0-release.aab`, `targetSdk = 36`)
+  - **Wear OS (`:app`):** `versionCode = 20001` (`play-store/BigMilkGuitar-wear-1.0.0-release.aab`, `targetSdk = 35`)
 - **Price:** Free
 - **Category:** Music & Audio
 - **Contains Ads:** No
 - **In-App Purchases:** No
-- **Form Factor:** Wear OS (Standalone)
+- **Form Factors:** Android Phone + Wear OS (Standalone)
 
 ---
 
@@ -111,7 +114,8 @@ PRIVACIDADE
   1. Push this repo to GitHub.
   2. Go to **GitHub Repo → Settings → Pages → Deploy from branch (`main`, `/docs`)**.
   3. Paste `https://<seu-usuario>.github.io/<nome-do-repo>/privacy-policy.html` into Play Console.
-- **Wear OS Form Factor:**
-  1. In Play Console: **Test and release → Setup → Advanced settings → Form factors → Add Wear OS**.
-  2. Upload `play-store/BigMilkGuitar-1.0.0-release.aab` to the **Wear OS** closed testing track.
-  3. Upload `play-store/icon-512x512.png`, `play-store/feature-graphic-1024x500.png`, and the 6 square PNGs from `play-store/screenshots/` under the **Wear OS** screenshots section.
+- **Android Phone + Wear OS Tracks (Closed Testing -> Production):**
+  1. Upload `play-store/BigMilkGuitar-mobile-1.0.0-release.aab` (`versionCode = 10001`) to the **Android (Phone)** Closed Testing track (any friend/family with an Android phone can join as one of the 12 testers!).
+  2. In Play Console: **Test and release → Setup → Advanced settings → Form factors → Add Wear OS**.
+  3. Upload `play-store/BigMilkGuitar-wear-1.0.0-release.aab` (`versionCode = 20001`) to the **Wear OS** Closed Testing track.
+  4. Upload `play-store/icon-512x512.png`, `play-store/feature-graphic-1024x500.png`, the 4 phone screenshots from `play-store/screenshots-phone/` under **Phone**, and the 6 square PNGs from `play-store/screenshots/` under **Wear OS**.

@@ -23,11 +23,13 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Run unit tests and build Wear OS APK
-        run: ./gradlew testDebugUnitTest assembleDebug
+      - name: Run shared unit tests and build Phone + Wear OS APKs
+        run: ./gradlew :shared:testDebugUnitTest :mobile:assembleDebug :app:assembleDebug
 
-      - name: Upload Debug APK artifact
+      - name: Upload Debug APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: BigMilkGuitar-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: BigMilkGuitar-debug-apks
+          path: |
+            mobile/build/outputs/apk/debug/mobile-debug.apk
+            app/build/outputs/apk/debug/app-debug.apk
