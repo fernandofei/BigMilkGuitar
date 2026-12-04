@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BigMilkGuitar — Free Wear OS Guitar Tuner & Metronome</title>
+  <title>BigMilkGuitar — Free Guitar Tuner &amp; Metronome for Android &amp; Wear OS</title>
   <style>
     :root {
       --bg: #0c0c10;
@@ -131,6 +131,27 @@
       font-size: 0.95rem;
     }
 
+    .phone-shots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 16px;
+      margin: 24px 0 36px;
+    }
+    .phone-shots img {
+      width: 100%;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+    .section-title {
+      text-align: center;
+      color: var(--warm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      margin: 28px 0 12px;
+    }
     .shots {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
@@ -181,6 +202,15 @@
       </div>
     </section>
 
+    <div class="section-title">Android Phone</div>
+    <section class="phone-shots">
+      <img src="assets/01-phone-tuner.png" alt="Android Tuner" />
+      <img src="assets/02-phone-tunings.png" alt="Android Tunings" />
+      <img src="assets/03-phone-metronome.png" alt="Android Metronome" />
+      <img src="assets/04-phone-about.png" alt="Android About" />
+    </section>
+
+    <div class="section-title">Wear OS Watch</div>
     <section class="shots">
       <img src="assets/01-home.png" alt="Home" />
       <img src="assets/02-tuner.png" alt="Tuner" />

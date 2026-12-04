@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Helper para compilar e instalar o WearGuitar no Google Pixel Watch 5 via ADB Wi-Fi.
-# Uso:
-#   1) Primeiro pareamento: ./scripts/install-watch.sh pair <IP:PORTA_PAREAMENTO> <CODIGO_6_DIGITOS>
-#   2) Conectar e instalar: ./scripts/install-watch.sh install <IP:PORTA_CONEXAO>
+# Helper script to build and install BigMilkGuitar on a Wear OS watch via ADB Wi-Fi.
+# Usage:
+#   1) First-time pairing: ./scripts/install-watch.sh pair <IP:PAIR_PORT> <6_DIGIT_CODE>
+#   2) Connect & install : ./scripts/install-watch.sh install <IP:CONNECT_PORT>
 
 export JAVA_HOME="${JAVA_HOME:-/opt/homebrew/opt/openjdk@21}"
 export PATH="$JAVA_HOME/bin:$PATH"
@@ -16,7 +16,7 @@ APP_ID="com.bigmilk.guitar"
 case "${1:-}" in
   pair)
     if [ $# -lt 3 ]; then
-      echo "Uso: $0 pair <IP:PORTA_PAREAMENTO> <CODIGO>"
+      echo "Usage: $0 pair <IP:PAIR_PORT> <6_DIGIT_CODE>"
       exit 1
     fi
     adb pair "$2" "$3"
@@ -26,7 +26,7 @@ case "${1:-}" in
       adb connect "$2"
     fi
     cd "$ROOT_DIR"
-    ./gradlew assembleDebug
+    ./gradlew :app:assembleDebug
     if [ $# -ge 2 ]; then
       adb -s "$2" install -r "$APK_PATH"
       adb -s "$2" shell am start -n "$APP_ID/com.fernando.wearguitar.MainActivity"
@@ -34,12 +34,12 @@ case "${1:-}" in
       adb install -r "$APK_PATH"
       adb shell am start -n "$APP_ID/com.fernando.wearguitar.MainActivity"
     fi
-    echo "BigMilkGuitar instalado e aberto no relógio!"
+    echo "BigMilkGuitar installed and launched on watch!"
     ;;
   *)
-    echo "Uso:"
-    echo "  $0 pair <IP:PORTA_PAREAMENTO> <CODIGO_6_DIGITOS>"
-    echo "  $0 install [IP:PORTA_CONEXAO]"
+    echo "Usage:"
+    echo "  $0 pair <IP:PAIR_PORT> <6_DIGIT_CODE>"
+    echo "  $0 install [IP:CONNECT_PORT]"
     exit 1
     ;;
 esac
